@@ -92,13 +92,13 @@ export const Experience: React.FC = () => {
             WORK EXPERIENCE
           </h2>
           <p className="font-serif italic text-base sm:text-lg text-olive-800 mt-1 leading-relaxed">
-            "Front-end development, Shopify engineering, and business development across industry internships."
+            "Web development, Shopify engineering, business development, and student operations across industry internships."
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
           {experiences.map((exp, idx) => (
-            <ExperienceCard key={exp.company} exp={exp} index={idx} />
+            <ExperienceCard key={`${exp.company}-${exp.role}`} exp={exp} index={idx} />
           ))}
         </div>
       </RetroWindow>

@@ -24,13 +24,28 @@ export const portfolioData: PortfolioData = {
       paragraphs: [
         "Based in New Delhi, I'm a Computer Science student at Delhi University building full stack apps with React and Django and customizing Shopify storefronts.",
         "From developing Shopify storefronts using Liquid, HTML, CSS, and JavaScript to building web apps with React, Python, and Django, I focus on clean code and reliable user experiences.",
-        "Certified as an IBM Full Stack Software Developer, I've gained hands-on experience through internships at Starblish, Open Limits, and Klynt Solutions—spanning international B2B client acquisition, Shopify storefront engineering, and responsive web design."
+        "Certified as an IBM Full Stack Software Developer, I've gained hands-on experience through internships at IE Study Abroad, Starblish, Open Limits, and Klynt Solutions—spanning student experience & admissions operations, international B2B client acquisition, Shopify storefront engineering, and responsive web design."
       ],
     },
     resumePdfUrl: "/Aryan_Negi_Resume.pdf",
   },
 
   experiences: [
+    {
+      company: "IE Study Abroad",
+      role: "Student Experience Intern",
+      period: "Dec 2026 – Present",
+      duration: "6 Months",
+      location: "New Delhi (On-site)",
+      description: "Supporting prospective students and families through study-abroad admissions, application workflows, and counselling coordination.",
+      bullets: [
+        "Act as a primary point of contact for students and parents, guiding them through admissions deadlines, milestones, and program requirements.",
+        "Manage university application workflows, organize student documentation, track timelines, and schedule counselling sessions.",
+        "Collaborate with senior admissions consultants and test prep teams to resolve student queries and keep applications moving smoothly."
+      ],
+      techStack: ["Student Support", "Application Management", "Client Communication", "Operations & Scheduling"],
+      badgeColor: "pink",
+    },
     {
       company: "Starblish",
       role: "Business Development & Lead Gen (Intern)",
@@ -186,6 +201,15 @@ export const portfolioData: PortfolioData = {
         { name: "Market & Prospect Research", tagColor: "sky" },
         { name: "Outreach & Client Acquisition", tagColor: "yellow" },
         { name: "Pipeline & CRM Tracking", tagColor: "pink" },
+      ],
+    },
+    {
+      title: "Operations & Client Support",
+      skills: [
+        { name: "Student & Parent Support", tagColor: "sky" },
+        { name: "Application Management", tagColor: "mint" },
+        { name: "Counselling Coordination", tagColor: "yellow" },
+        { name: "Stakeholder Communication", tagColor: "lavender" },
       ],
     },
   ],
