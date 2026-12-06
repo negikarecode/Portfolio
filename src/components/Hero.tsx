@@ -41,8 +41,8 @@ export const Hero: React.FC = () => {
             </h1>
 
             {/* Factual description beginning with role */}
-            <p className="mt-3 sm:mt-4 text-xs sm:text-sm font-sans text-olive-900/90 max-w-lg mx-auto leading-relaxed">
-              Full Stack Developer building web applications with React and Django, and customizing Shopify storefronts.
+            <p className="mt-3 sm:mt-4 text-xs sm:text-sm font-sans text-olive-900/90 max-w-xl mx-auto leading-relaxed">
+              {personal.positioning}
             </p>
 
             {/* First Viewport Primary CTAs */}
@@ -103,7 +103,7 @@ export const Hero: React.FC = () => {
               >
                 <img
                   src="/profile.webp"
-                  alt="Aryan Negi — Full Stack Developer"
+                  alt="Aryan Negi — Backend & Distributed Systems Engineer"
                   width={160}
                   height={160}
                   loading="eager"

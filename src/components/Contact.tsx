@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Check, Copy, ExternalLink, Send, MapPin, Phone } from 'lucide-react';
+import { Check, Copy, ExternalLink, Send, MapPin } from 'lucide-react';
 import { portfolioData } from '../data/portfolioData';
 import { RetroWindow } from './ui/RetroWindow';
 import { GithubIcon, LinkedinIcon } from './ui/Icons';
@@ -7,20 +7,11 @@ import { GithubIcon, LinkedinIcon } from './ui/Icons';
 export const Contact: React.FC = () => {
   const { personal } = portfolioData;
   const [copiedEmail, setCopiedEmail] = useState(false);
-  const [copiedPhone, setCopiedPhone] = useState(false);
 
   const copyEmailToClipboard = () => {
     navigator.clipboard.writeText(personal.email);
     setCopiedEmail(true);
     setTimeout(() => setCopiedEmail(false), 2000);
-  };
-
-  const copyPhoneToClipboard = () => {
-    if (personal.phone) {
-      navigator.clipboard.writeText(personal.phone);
-      setCopiedPhone(true);
-      setTimeout(() => setCopiedPhone(false), 2000);
-    }
   };
 
   return (
@@ -42,7 +33,7 @@ export const Contact: React.FC = () => {
           </h2>
 
           <p className="font-sans text-base text-olive-900 leading-[1.65]">
-            I am currently applying for Full Stack Developer and Front-End engineering roles. Reach out directly for project inquiries, technical roles, or software engineering discussions.
+            I am currently applying for Backend Engineering, Distributed Systems, and Full-Stack Software Engineering roles. Reach out directly for project inquiries, technical roles, or software engineering discussions.
           </p>
         </div>
 
@@ -92,53 +83,6 @@ export const Contact: React.FC = () => {
               {copiedEmail ? "Email address copied to clipboard" : ""}
             </span>
           </div>
-
-          {/* Direct Phone Dispatch */}
-          {personal.phone && (
-            <div className="mt-5 pt-4 border-t border-olive-900/15">
-              <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 pb-2 mb-3">
-                <span className="font-mono text-xs font-bold text-olive-800 uppercase tracking-wide shrink-0">
-                  Direct Line &amp; WhatsApp
-                </span>
-                <span className="font-mono text-xs sm:text-sm font-semibold text-copper whitespace-nowrap select-all">
-                  {personal.phoneDisplay || personal.phone}
-                </span>
-              </div>
-
-              <div className="flex flex-col sm:flex-row gap-2.5 sm:gap-3">
-                <a
-                  href={`tel:${personal.phone.replace(/[^0-9+]/g, '')}`}
-                  className="retro-btn flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 sm:py-3 min-h-[44px] bg-olive-900 text-white font-mono text-xs sm:text-sm font-bold rounded-sm border-2 border-olive-900 hover:bg-copper shadow-retro-sm focus-visible:ring-2 focus-visible:ring-olive-900 focus-visible:outline-none"
-                >
-                  <Phone className="w-4 h-4 shrink-0" aria-hidden="true" />
-                  <span className="whitespace-nowrap">CALL DIRECT</span>
-                </a>
-
-                <button
-                  type="button"
-                  onClick={copyPhoneToClipboard}
-                  className="retro-btn inline-flex items-center justify-center gap-2 px-4 py-2.5 sm:py-3 min-h-[44px] bg-white text-olive-900 font-mono text-xs sm:text-sm font-bold rounded-sm border-2 border-olive-900 hover:bg-peach-light shadow-retro-sm focus-visible:ring-2 focus-visible:ring-olive-900 focus-visible:outline-none"
-                  title="Copy phone number to clipboard"
-                  aria-label="Copy phone number to clipboard"
-                >
-                  {copiedPhone ? (
-                    <>
-                      <Check className="w-4 h-4 text-emerald-600 check-icon-pop shrink-0" aria-hidden="true" />
-                      <span className="text-emerald-800 font-bold whitespace-nowrap">COPIED! ✓</span>
-                    </>
-                  ) : (
-                    <>
-                      <Copy className="w-4 h-4 shrink-0" aria-hidden="true" />
-                      <span className="whitespace-nowrap">COPY NUMBER</span>
-                    </>
-                  )}
-                </button>
-                <span className="sr-only" role="status" aria-live="polite">
-                  {copiedPhone ? "Phone number copied to clipboard" : ""}
-                </span>
-              </div>
-            </div>
-          )}
 
           {/* Location row */}
           <div className="mt-4 pt-3.5 border-t border-olive-900/10 flex items-center justify-between text-xs sm:text-sm font-mono text-olive-800">

@@ -29,7 +29,7 @@ export const Footer: React.FC = () => {
 
         {/* Center: Location & Role */}
         <div className="font-mono text-xs text-olive-800">
-          New Delhi, India // Full Stack Developer
+          New Delhi, India // Backend &amp; Distributed Systems
         </div>
 
         {/* Right back to top */}

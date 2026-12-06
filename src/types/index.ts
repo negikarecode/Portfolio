@@ -6,6 +6,12 @@ export interface ProjectScreenshot {
   height: number;
 }
 
+export interface ProjectTerminalSpec {
+  windowLabel?: string;
+  metrics: string[];
+  pipeline: string;
+}
+
 export interface Project {
   id: string;
   title: string;
@@ -21,7 +27,9 @@ export interface Project {
     demo?: string;
     code?: string;
   };
+  terminalSpec?: ProjectTerminalSpec;
   screenshots?: ProjectScreenshot[];
+  isFlagship?: boolean;
   isShopifyStore?: boolean;
   nextImprovement?: string;
 }
@@ -30,8 +38,9 @@ export interface ExperienceItem {
   company: string;
   role: string;
   period: string;
-  duration: string;
+  duration?: string;
   location: string;
+  category: 'engineering' | 'operations';
   description: string;
   bullets: string[];
   techStack: string[];
@@ -55,9 +64,44 @@ export interface CertificationItem {
   topicsCovered: string[];
 }
 
+export type ToolIconType =
+  | 'react'
+  | 'python'
+  | 'typescript'
+  | 'nodejs'
+  | 'cpp'
+  | 'sql'
+  | 'bash'
+  | 'fastapi'
+  | 'express'
+  | 'websockets'
+  | 'api'
+  | 'django'
+  | 'nextjs'
+  | 'postgresql'
+  | 'redis'
+  | 'mysql'
+  | 'docker'
+  | 'nginx'
+  | 'prometheus'
+  | 'grafana'
+  | 'linux'
+  | 'git'
+  | 'javascript'
+  | 'shopify'
+  | 'html'
+  | 'tailwind'
+  | 'vscode';
+
+export interface SkillItem {
+  name: string;
+  tagColor: 'yellow' | 'mint' | 'pink' | 'sky' | 'lavender';
+  iconType: ToolIconType;
+}
+
 export interface SkillCategory {
   title: string;
-  skills: { name: string; tagColor: 'yellow' | 'mint' | 'pink' | 'sky' | 'lavender' }[];
+  skills: SkillItem[];
 }
 
 export interface PortfolioData {
@@ -70,8 +114,6 @@ export interface PortfolioData {
     availability: string;
     location: string;
     email: string;
-    phone?: string;
-    phoneDisplay?: string;
     social: {
       github: string;
       githubDisplay: string;

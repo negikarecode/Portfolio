@@ -1,33 +1,14 @@
 import React, { useState, useEffect } from 'react';
+import { portfolioData } from '../data/portfolioData';
 import { RetroWindow } from './ui/RetroWindow';
 import { RetroToolIcon } from './ui/RetroToolIcon';
 import { useInView } from '../hooks/useInView';
 
-interface ToolItem {
-  name: string;
-  iconType: 
-    | 'react' 
-    | 'python' 
-    | 'javascript' 
-    | 'django' 
-    | 'shopify' 
-    | 'html' 
-    | 'mysql' 
-    | 'tailwind' 
-    | 'git' 
-    | 'vscode' 
-    | 'api';
-}
-
-interface ToolGroup {
-  category: string;
-  tools: ToolItem[];
-}
-
 export const Tools: React.FC = () => {
+  const { skills: toolGroups } = portfolioData;
   const { ref, isInView } = useInView<HTMLElement>({ threshold: 0.1 });
+  const totalTools = toolGroups.reduce((sum, group) => sum + group.skills.length, 0);
   const [displayCount, setDisplayCount] = useState(0);
-  const totalTools = 11;
 
   useEffect(() => {
     if (!isInView) return;
@@ -55,41 +36,12 @@ export const Tools: React.FC = () => {
 
     const rafId = requestAnimationFrame(animateCount);
     return () => cancelAnimationFrame(rafId);
-  }, [isInView]);
-
-  const toolGroups: ToolGroup[] = [
-    {
-      category: 'Frontend',
-      tools: [
-        { name: 'React', iconType: 'react' },
-        { name: 'JavaScript', iconType: 'javascript' },
-        { name: 'Shopify Liquid', iconType: 'shopify' },
-        { name: 'HTML5 & CSS3', iconType: 'html' },
-        { name: 'Tailwind CSS', iconType: 'tailwind' },
-      ],
-    },
-    {
-      category: 'Backend and Data',
-      tools: [
-        { name: 'Python', iconType: 'python' },
-        { name: 'Django', iconType: 'django' },
-        { name: 'MySQL', iconType: 'mysql' },
-        { name: 'RESTful APIs', iconType: 'api' },
-      ],
-    },
-    {
-      category: 'Tools',
-      tools: [
-        { name: 'Git & GitHub', iconType: 'git' },
-        { name: 'VS Code', iconType: 'vscode' },
-      ],
-    },
-  ];
+  }, [isInView, totalTools]);
 
   let globalToolIndex = 0;
 
   return (
-    <section id="tools" ref={ref} className="py-8 sm:py-12 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto">
+    <section id="tools" ref={ref} className="py-8 sm:py-12 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto">
       <RetroWindow
         id="tools-window"
         title="C:\ARYAN\tools"
@@ -98,70 +50,75 @@ export const Tools: React.FC = () => {
       >
         <div className="text-center mb-8">
           <h2 className="font-mono text-xl sm:text-2xl font-bold uppercase tracking-widest text-olive-900">
-            TOOLS & STACK
+            TOOLS &amp; STACK
           </h2>
           <p className="font-serif italic text-base sm:text-lg text-olive-800 mt-1 leading-relaxed">
-            "What I use to build and ship."
+            "Core backend, data, messaging, and infrastructure stack."
           </p>
         </div>
 
-        {/* 3 Equal-Height Columns on Desktop, Stacked on Mobile with staggered entrance */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
-          {toolGroups.map((group, gIdx) => (
-            <div
-              key={group.category}
-              className={`bg-white/80 border-2 border-olive-900/25 rounded-lg p-5 sm:p-6 shadow-retro-xs flex flex-col h-full fade-rise-item ${
-                isInView ? 'is-visible' : ''
-              }`}
-              style={{ transitionDelay: `${gIdx * 100}ms` }}
-            >
-              {/* Group Header */}
-              <div className="flex items-center justify-between pb-3 mb-5 border-b-2 border-olive-900/15">
-                <div className="flex items-center gap-2">
-                  <span className="w-2.5 h-2.5 rounded-full bg-peach border border-olive-900/20" />
-                  <h3 className="font-mono text-sm sm:text-base font-bold uppercase tracking-wider text-olive-950">
-                    {group.category}
-                  </h3>
-                </div>
-                <span className="font-mono text-xs text-olive-700 bg-olive-100 px-2 py-0.5 rounded-xs border border-olive-900/15">
-                  {group.tools.length} items
-                </span>
-              </div>
+        {/* 2x2 Category Grid on Desktop, Stacked on Mobile */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
+          {toolGroups.map((group, gIdx) => {
+            const isSingleColGroup = group.skills.length <= 3;
 
-              {/* Tool Icons Grid */}
-              <div className="grid grid-cols-2 gap-4 items-center justify-items-center flex-1 content-start">
-                {group.tools.map((tool, tIdx) => {
-                  const currentIdx = globalToolIndex++;
-                  return (
-                    <div
-                      key={tool.name}
-                      className={
-                        group.tools.length === 5 && tIdx === 4
-                          ? 'col-span-2 justify-self-center'
-                          : ''
-                      }
-                    >
-                      <RetroToolIcon
-                        name={tool.name}
-                        iconType={tool.iconType}
-                        delayMs={currentIdx * 35}
-                        isVisible={isInView}
-                      />
-                    </div>
-                  );
-                })}
+            return (
+              <div
+                key={group.title}
+                className={`bg-white/85 border-2 border-olive-900/25 rounded-lg p-5 sm:p-6 shadow-retro-xs flex flex-col h-full fade-rise-item ${
+                  isInView ? 'is-visible' : ''
+                }`}
+                style={{ transitionDelay: `${gIdx * 90}ms` }}
+              >
+                {/* Group Header */}
+                <div className="flex items-center justify-between gap-2 pb-3 mb-4 border-b-2 border-olive-900/15">
+                  <div className="flex items-center gap-2 min-w-0">
+                    <span className="w-2.5 h-2.5 rounded-full bg-peach border border-olive-900/20 shrink-0" />
+                    <h3 className="font-mono text-sm sm:text-base font-bold uppercase tracking-wider text-olive-950 truncate">
+                      {group.title}
+                    </h3>
+                  </div>
+                  <span className="font-mono text-xs text-olive-700 bg-olive-100 px-2 py-0.5 rounded-xs border border-olive-900/15 shrink-0">
+                    {group.skills.length} items
+                  </span>
+                </div>
+
+                {/* Tool Tiles Grid */}
+                <div
+                  className={`grid gap-2.5 flex-1 content-start ${
+                    isSingleColGroup ? 'grid-cols-1' : 'grid-cols-1 sm:grid-cols-2'
+                  }`}
+                >
+                  {group.skills.map((tool, tIdx) => {
+                    const currentIdx = globalToolIndex++;
+                    const isOddTail = !isSingleColGroup && group.skills.length % 2 === 1 && tIdx === group.skills.length - 1;
+                    return (
+                      <div key={tool.name} className={isOddTail ? 'sm:col-span-2' : ''}>
+                        <RetroToolIcon
+                          name={tool.name}
+                          iconType={tool.iconType}
+                          delayMs={currentIdx * 28}
+                          isVisible={isInView}
+                          layout="horizontal"
+                        />
+                      </div>
+                    );
+                  })}
+                </div>
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
 
-        {/* Footnote bar (Clean count: animated count-up to 11 with screen reader fallback) */}
+        {/* Footnote bar */}
         <div className="mt-8 pt-5 border-t-2 border-dashed border-olive-900/15 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm font-mono text-olive-800">
-          <span aria-label="11 tools">
-            <span aria-hidden="true" className="tools-counter-badge">{displayCount} tools</span>
-            <span className="sr-only">11 tools</span>
+          <span aria-label={`${totalTools} tools`}>
+            <span aria-hidden="true" className="tools-counter-badge">
+              {displayCount} technologies
+            </span>
+            <span className="sr-only">{totalTools} tools</span>
           </span>
-          <span className="font-bold text-copper">Used across my projects</span>
+          <span className="font-bold text-copper">Production &amp; load-tested stack</span>
         </div>
       </RetroWindow>
     </section>
