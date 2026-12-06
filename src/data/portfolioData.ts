@@ -320,6 +320,7 @@ export const portfolioData: PortfolioData = {
         { name: "Django", tagColor: "mint", iconType: "django" },
         { name: "React", tagColor: "sky", iconType: "react" },
         { name: "Next.js", tagColor: "yellow", iconType: "nextjs" },
+        { name: "SQLAlchemy", tagColor: "pink", iconType: "sqlalchemy" },
       ],
     },
     {

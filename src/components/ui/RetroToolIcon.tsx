@@ -88,6 +88,12 @@ export const RetroToolIcon: React.FC<RetroToolIconProps> = ({
             <span className="font-serif text-base font-bold text-[#15803D]">dj</span>
           </div>
         );
+      case 'sqlalchemy':
+        return (
+          <div className={`${sizeClass} rounded-xl bg-[#FFE4E6] border-2 border-olive-900 flex items-center justify-center shadow-xs`}>
+            <span className="font-mono text-xs font-bold text-[#BE123C]">SA</span>
+          </div>
+        );
       case 'react':
         return (
           <div className={`${sizeClass} rounded-full bg-[#E0F2FE] border-2 border-olive-900 flex items-center justify-center text-[#0284C7] shadow-xs`}>

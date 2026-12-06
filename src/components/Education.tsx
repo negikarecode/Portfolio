@@ -6,10 +6,10 @@ import { useInView } from '../hooks/useInView';
 
 export const Education: React.FC = () => {
   const { education, certifications } = portfolioData;
-  const { ref, isInView } = useInView<HTMLDivElement>({ threshold: 0.1 });
+  const { ref, isInView } = useInView<HTMLElement>({ threshold: 0.01, rootMargin: '0px' });
 
   return (
-    <section id="education" className="py-8 sm:py-12 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto">
+    <section id="education" ref={ref} className="py-8 sm:py-12 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto">
       <RetroWindow
         id="education-window"
         title="C:\ARYAN\education"
@@ -25,7 +25,7 @@ export const Education: React.FC = () => {
           </p>
         </div>
 
-        <div ref={ref} className="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
           {/* Formal Education (md:col-span-7) */}
           <div className="md:col-span-7 space-y-4">
             <div className="flex items-center gap-2 mb-1">

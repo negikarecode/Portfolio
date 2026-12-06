@@ -263,7 +263,7 @@ export const Works: React.FC = () => {
   const { projects } = portfolioData;
   const flagshipProjects = projects.filter((p) => p.isFlagship);
   const additionalProjects = projects.filter((p) => !p.isFlagship);
-  const [showAdditionalWork, setShowAdditionalWork] = useState(true);
+  const [showAdditionalWork, setShowAdditionalWork] = useState(false);
 
   const [activeLightbox, setActiveLightbox] = useState<{
     projectId: string;

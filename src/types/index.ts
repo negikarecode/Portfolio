@@ -77,6 +77,7 @@ export type ToolIconType =
   | 'websockets'
   | 'api'
   | 'django'
+  | 'sqlalchemy'
   | 'nextjs'
   | 'postgresql'
   | 'redis'

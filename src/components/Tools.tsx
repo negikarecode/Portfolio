@@ -112,11 +112,11 @@ export const Tools: React.FC = () => {
 
         {/* Footnote bar */}
         <div className="mt-8 pt-5 border-t-2 border-dashed border-olive-900/15 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm font-mono text-olive-800">
-          <span aria-label={`${totalTools} tools`}>
+          <span aria-label={`${totalTools} technologies`}>
             <span aria-hidden="true" className="tools-counter-badge">
               {displayCount} technologies
             </span>
-            <span className="sr-only">{totalTools} tools</span>
+            <span className="sr-only">{totalTools} technologies</span>
           </span>
           <span className="font-bold text-copper">Production &amp; load-tested stack</span>
         </div>
